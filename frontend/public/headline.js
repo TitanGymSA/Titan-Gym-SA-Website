@@ -3,22 +3,22 @@
     const context = document.createElement("canvas").getContext("2d");
     if (!context) return;
     for (const svg of document.querySelectorAll("[data-titan-headline]")) {
-      const words = {};
-      for (const text of svg.querySelectorAll("text[data-word]")) {
+      // The artwork lists words in layout order: eyebrow, main, right stack, bottom row.
+      const words = Array.from(svg.querySelectorAll("text[data-word]"), (text) => {
         const font = getComputedStyle(text);
         context.font = `${font.fontStyle} ${font.fontWeight} 100px ${font.fontFamily}`;
         const ink = context.measureText(text.textContent);
         // SVG getBBox includes font-cell space; use visible glyph edges so
         // adjacent words sit close without changing their proportions.
-        words[text.dataset.word] = { text, box: {
+        return { text, box: {
           x: -ink.actualBoundingBoxLeft,
           y: -ink.actualBoundingBoxAscent,
           width: ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight,
           height: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent,
         } };
-      }
-      const { make, feeling, good, connector, routine } = words;
-      if (![make, feeling, good, connector, routine].every((word) => word.box.width > 0)) continue;
+      });
+      if (words.length !== 5 || !words.every(({ box }) => box.width > 0)) continue;
+      const [eyebrow, main, upperRight, lowerRight, bottomRow] = words;
 
       function place(word, x, top, scale = 1) {
         word.text.setAttribute("font-size", String(100 * scale));
@@ -28,21 +28,21 @@
       }
 
       const stackGap = 4;
-      const goodScale = (feeling.box.height - stackGap) /
-        (good.box.height + good.box.width / connector.box.width * connector.box.height);
-      const goodWidth = good.box.width * goodScale;
-      const goodX = feeling.box.width + 12;
-      const width = goodX + goodWidth;
+      const upperScale = (main.box.height - stackGap) /
+        (upperRight.box.height + upperRight.box.width / lowerRight.box.width * lowerRight.box.height);
+      const stackWidth = upperRight.box.width * upperScale;
+      const stackX = main.box.width + 12;
+      const width = stackX + stackWidth;
       const unitsPerPixel = width / (svg.clientWidth || width);
-      const makeBottom = place(make, 2 * unitsPerPixel, 0, .30);
-      const mainTop = makeBottom + 1;
-      const mainBottom = place(feeling, 0, mainTop);
-      place(good, goodX, mainTop, goodScale);
-      const connectorScale = goodWidth / connector.box.width * .95;
-      const connectorWidth = connector.box.width * connectorScale;
-      place(connector, goodX + (goodWidth - connectorWidth) / 2,
-        mainBottom - connector.box.height * connectorScale, connectorScale);
-      const bottom = place(routine, 0, mainBottom + 4, width / routine.box.width);
+      const eyebrowBottom = place(eyebrow, 2 * unitsPerPixel, 0, .30);
+      const mainTop = eyebrowBottom + 1;
+      const mainBottom = place(main, 0, mainTop);
+      place(upperRight, stackX, mainTop, upperScale);
+      const lowerScale = stackWidth / lowerRight.box.width * .95;
+      const lowerWidth = lowerRight.box.width * lowerScale;
+      place(lowerRight, stackX + (stackWidth - lowerWidth) / 2,
+        mainBottom - lowerRight.box.height * lowerScale, lowerScale);
+      const bottom = place(bottomRow, 0, mainBottom + 4, width / bottomRow.box.width);
       svg.setAttribute("viewBox", `0 0 ${width} ${bottom}`);
     }
   }

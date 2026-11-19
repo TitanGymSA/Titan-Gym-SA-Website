@@ -26,9 +26,9 @@ The workflow gets the Pages URL from GitHub for canonical URLs, sharing metadata
 
 Contact links open the visitor's email or phone app. Membership signup continues through Gymdesk. There is no server-side inquiry form.
 
-## Google reviews temporarily disabled
+## Google reviews
 
-The homepage review section is not rendered. Builds do not read or publish the Google Maps API key, load the reviews script, or ship that script in generated public files. Deployment does not consume the Actions key secret. Integration source is retained for later restoration after website and API restrictions work reliably.
+The homepage shows selected reviews and links to Google Maps. Live review loading stays off until the Maps browser key can be verified for the production domain. The build does not embed a key or ship the Google reviews script.
 
 Previously published keys remain exposed in old pages and caches. Disable or rotate the old key in Google Cloud.
 

@@ -1,12 +1,13 @@
-import { ButtonLink, Callout, PageHero, SectionHeading } from "./components";
+import { ButtonLink, Callout, PageHero, SectionHeading, SocialLinks } from "./components";
 import { ContactOptions } from "./ContactOptions";
 import { EmailAddress } from "./EmailAddress";
-import { HomeHeadline } from "./HomeHeadline";
+import { GymAddress } from "./GymAddress";
+import { HomeHeadline, MembershipHeadline } from "./HeroHeadline";
 import { PhoneIcon } from "./Icons";
 import { InlineMediaGallery } from "./InlineMediaGallery";
+import { MemberReviews } from "./MemberReviews";
 import { MembershipPrice } from "./MembershipPrice";
 import { MembershipDetails } from "./MembershipDetails";
-import { PhotoGallery } from "./PhotoGallery";
 import { PhoneNumber } from "./PhoneNumber";
 import { imageVariant, ResponsiveImage } from "./ResponsiveImage";
 import { bodybuildingMedia, hours, nutritionCoachingMedia, openGymMedia, personalTrainingMedia, plans, roles, site } from "./siteData";
@@ -87,7 +88,7 @@ export function HomePage() {
           <p>Find your rhythm with a family-owned gym in Alamo Ranch</p>
           <div className="button-row">
             <ButtonLink href="#membership">Join now</ButtonLink>
-            <ButtonLink href="#gallery" variant="outline">Explore the gym</ButtonLink>
+            <ButtonLink href="#offerings-title" variant="outline">Explore the gym</ButtonLink>
           </div>
         </div>
         <aside className="home-hero__contact" aria-label="Titan Gym hours and contact information">
@@ -96,9 +97,7 @@ export function HomePage() {
           <dl className="home-hero__hours">
             {hours.map((period) => <div key={period.day}><dt>{period.day === "Monday – Friday" ? "Mon – Fri" : period.day}</dt><dd>{period.time}</dd></div>)}
           </dl>
-          <address>
-            <a href={site.mapsUrl} target="_blank" rel="noreferrer">11720 Alamo Ranch Pkwy, Ste 240<br />San Antonio, TX 78253</a>
-          </address>
+          <GymAddress />
           <div className="home-hero__contact-links">
             <a href={site.phoneHref}>{site.phone}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -118,7 +117,10 @@ export function HomePage() {
 
       <section className="section section--dark home-offerings" aria-labelledby="offerings-title">
         <div className="container">
-          <SectionHeading id="offerings-title" eyebrow="At Titan Gym" eyebrowClassName="membership-options-eyebrow" className="membership-options-heading" title="Your Gym, Your Way" />
+          <div className="home-offerings__header">
+            <SectionHeading id="offerings-title" eyebrow="At Titan Gym" eyebrowClassName="membership-options-eyebrow" className="membership-options-heading" title="Your Gym, Your Way" />
+            <SocialLinks className="home-offerings__socials" />
+          </div>
           <div className="feature-grid">
             <InlineMediaGallery title="Open gym" slides={openGymMedia} />
             <InlineMediaGallery title="Personal training" slides={personalTrainingMedia} />
@@ -139,18 +141,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="academy-home-link section--dark" aria-labelledby="academy-home-title">
-        <div className="container academy-home-link__inner">
-          <div className="academy-home-link__heading membership-options-heading"><p className="eyebrow membership-options-eyebrow">Texas Sports Academy</p><h2 id="academy-home-title">Their next chapter starts here</h2><p>Explore student training at Titan and a guide to getting started for parents</p></div>
-          <ButtonLink href="./texas-sports-academy.html" variant="solid" className="academy-home-link__cta">Explore student training</ButtonLink>
+      <section className="section section--light" id="membership" tabIndex={-1} aria-labelledby="membership-title">
+        <div className="container">
+          <SectionHeading id="membership-title" eyebrow="Membership" eyebrowClassName="membership-options-eyebrow" className="membership-options-heading" title="Invest in yourself" />
+          <MembershipPreview />
+          <div className="membership-preview-action">
+            <ButtonLink href="./membership.html" variant="outline">View all membership options</ButtonLink>
+          </div>
+          <h2 className="membership-specials">Visit for current specials!</h2>
         </div>
       </section>
 
-      <PhotoGallery />
-
-      <section className="section section--light" id="membership" tabIndex={-1} aria-labelledby="membership-title">
-        <div className="container"><SectionHeading id="membership-title" eyebrow="Membership" eyebrowClassName="membership-options-eyebrow" className="membership-options-heading" title="Invest in yourself" /><MembershipPreview /><h2 className="membership-specials">Visit for current specials!</h2></div>
-      </section>
+      <MemberReviews />
 
       <Callout eyebrow="Visit Titan Gym" eyebrowClassName="membership-options-eyebrow" className="membership-options-heading" title="Still deciding?" text={["Stop by and check out the gym for yourself. Day and week passes can be purchased at the front desk, in person only.", "Give us a call with any questions before you visit. We’re happy to help."]}>
         <ButtonLink href={site.mapsUrl} external>Get directions</ButtonLink>
@@ -164,7 +166,7 @@ export function HomePage() {
 export function MembershipPage() {
   return (
     <div className="membership-page">
-      <PageHero eyebrow="Membership" eyebrowClassName="membership-options-eyebrow" title={<><span className="membership-hero__spacer" aria-hidden="true" /><span className="membership-hero__options">Options</span><span className="membership-hero__side-stack"><span className="membership-hero__choose">Choose</span><span className="membership-hero__how-you"><span>How</span><span>You</span></span></span><span className="membership-hero__train">Train</span></>} description="Whether you’re building a long-term routine or visiting for a few sessions, there’s an option for you." image="./images/hero.jpg" imageAlt="Training floor at Titan Gym in Alamo Ranch">
+      <PageHero title={<MembershipHeadline />} description="Whether you’re building a long-term routine or visiting for a few sessions, there’s an option for you." image="./images/hero.jpg" imageAlt="Training floor at Titan Gym in Alamo Ranch">
         <ButtonLink href="#membership-options">Compare options</ButtonLink>
       </PageHero>
       <section className="section section--light" id="membership-options" tabIndex={-1} aria-labelledby="membership-options-title">
@@ -245,7 +247,7 @@ export function JoinPage() {
             <dl className="contact-methods">
               <div><dt>Call</dt><dd><a href={site.phoneHref}><PhoneNumber /></a></dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}><EmailAddress /></a></dd></div>
-              <div><dt>Visit</dt><dd><address>{site.addressLine}<br />{site.cityLine}</address></dd></div>
+              <div><dt>Visit</dt><dd><GymAddress /></dd></div>
             </dl>
             <ButtonLink href={site.mapsUrl} external variant="text">Get directions</ButtonLink>
           </div>

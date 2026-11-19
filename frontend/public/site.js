@@ -25,15 +25,6 @@ if (membershipSection) {
   }
 }
 
-if (document.getElementById("gallery")) {
-  for (const link of document.querySelectorAll('a[href="#gallery"]')) {
-    link.addEventListener("click", (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      setMenuOpen(false);
-    });
-  }
-}
-
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false);

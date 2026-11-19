@@ -33,7 +33,6 @@ export const site = {
 
 export const navigation = [
   { label: "Home", href: "/" },
-  { label: "Gallery", href: "/#gallery" },
   { label: "Membership", href: "/membership" },
   { label: "Student training", href: "/texas-sports-academy" },
   { label: "Contact us", href: "/join-now" },
@@ -77,15 +76,6 @@ export const plans: readonly MembershipPlan[] = [
   { name: "Monthly membership", price: usd.format(monthlyMembershipCents / 100), period: "/ month", features: ["Month to month", "Cancel anytime", "No enrollment fee"], featured: false },
   { name: "Day pass", price: "$15", period: "/ day", description: "In town or checking us out? Come get a session in.", featured: false },
   { name: "Week pass", price: "$30", period: "/ week", description: "A short term home base for a full week of training.", featured: false },
-] as const;
-
-export const gallery = [
-  { src: "./images/gym-floor.jpg", alt: "Titan Gym training floor with green power racks and strength equipment" },
-  { src: "./images/christmas-giveaway.jpg", alt: "Titan Gym Christmas giveaway display with a small decorated tree, gym merchandise, and nutrition products" },
-  { src: "./images/facility-02.jpg", alt: "Member using a cable machine at Titan Gym" },
-  { src: "./images/facility-03.jpg", alt: "Member lifting inside a Titan Gym power rack" },
-  { src: "./images/facility-04.jpg", alt: "Personal training session on a strength machine" },
-  { src: "./images/barbell-squat.jpg", alt: "Member training with a barbell at Titan Gym" },
 ] as const;
 
 export const openGymMedia = [

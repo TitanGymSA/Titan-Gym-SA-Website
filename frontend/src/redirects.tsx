@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { site } from "./siteData";
 
 export const legacyRedirects = {
-  facility: "index.html#gallery",
+  facility: "index.html#offerings-title",
   services: "index.html#offerings-title",
   "titan-nutrition": "index.html#nutrition-coaching",
   about: "index.html#about",

@@ -135,28 +135,6 @@ test("membership clicks scroll instantly in place and close the mobile menu", as
   assert.equal(scrolls.length, 1);
 });
 
-test("gallery navigation closes the mobile menu and preserves native anchor behavior", async () => {
-  const attributes = { "aria-expanded": "true" };
-  let click;
-  const button = {
-    getAttribute: (name) => attributes[name],
-    setAttribute: (name, value) => { attributes[name] = value; },
-    addEventListener() {},
-  };
-  runInNewContext(await readFile(resolve(output, "site.js"), "utf8"), {
-    document: {
-      querySelector: () => button,
-      querySelectorAll: () => [{ addEventListener: (_name, handler) => { click = handler; } }],
-      getElementById: (id) => id === "gallery" ? {} : (id === "primary-navigation" ? { classList: { toggle() {} } } : null),
-      addEventListener() {},
-    },
-  });
-  click({ button: 0, ctrlKey: true });
-  assert.equal(attributes["aria-expanded"], "true");
-  click({ button: 0, preventDefault: () => assert.fail("Gallery links should retain native anchor scrolling") });
-  assert.equal(attributes["aria-expanded"], "false");
-});
-
 test("nearby images are requested early without replacing responsive candidates", async () => {
   const near = { loading: "lazy", srcset: "./images/small.webp 480w, ./images/large.webp 960w" };
   const far = { loading: "lazy" };
@@ -236,7 +214,7 @@ test("build prunes stale assets and preserves deployment paths for sitemap and n
     const sitemap = await readFile(resolve(output, "sitemap.xml"), "utf8");
     assert.match(sitemap, /https:\/\/example.test\/group\/titan-gym\/index.html/);
     const redirect = await readFile(resolve(output, "facility/index.html"), "utf8");
-    assert.match(redirect, /content="0; url=\.\.\/index\.html#gallery"/);
+    assert.match(redirect, /content="0; url=\.\.\/index\.html#offerings-title"/);
     assert.match(redirect, /rel="canonical" href="https:\/\/example.test\/group\/titan-gym\/index.html"/);
     assert.doesNotMatch(sitemap, /\/facility(?:\.html|\/)/);
     const errorPage = await readFile(resolve(output, "404.html"), "utf8");

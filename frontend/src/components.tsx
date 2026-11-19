@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { EmailAddress } from "./EmailAddress";
+import { GymAddress } from "./GymAddress";
 import { ArrowIcon, FacebookIcon, InstagramIcon, YouTubeIcon } from "./Icons";
 import { PhoneNumber } from "./PhoneNumber";
 import { ResponsiveImage } from "./ResponsiveImage";
@@ -81,6 +82,16 @@ export function Header({ pathname }: { pathname: string }) {
   );
 }
 
+export function SocialLinks({ id, className = "" }: { id?: string; className?: string }) {
+  return (
+    <div className={`social-links ${className}`.trim()} id={id}>
+      <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on Facebook" title="Facebook"><FacebookIcon /></a>
+      <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on Instagram" title="Instagram"><InstagramIcon /></a>
+      <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on YouTube" title="YouTube"><YouTubeIcon /></a>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -90,16 +101,11 @@ export function Footer() {
             <ResponsiveImage src="./images/logo-horizontal.png" alt="" sizes="(max-width: 328px) calc(100vw - 28px), 300px" preferredWidth={600} />
           </a>
           <p>A family gym, in Alamo Ranch.</p>
-          <div className="footer-socials" id="socials">
-            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on Facebook" title="Facebook"><FacebookIcon /></a>
-            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on Instagram" title="Instagram"><InstagramIcon /></a>
-            <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="Titan Gym on YouTube" title="YouTube"><YouTubeIcon /></a>
-          </div>
+          <SocialLinks id="socials" className="footer-socials" />
         </div>
         <nav aria-labelledby="footer-explore-title">
           <h2 id="footer-explore-title">Explore</h2>
           <ul className="footer-links">
-            <li><a href="./index.html#gallery">Gallery</a></li>
             <li><a href="./index.html#membership">Membership</a></li>
             <li><a href="./texas-sports-academy.html">Student training</a></li>
             <li><a href="./join-now.html">Contact us</a></li>
@@ -108,7 +114,7 @@ export function Footer() {
         </nav>
         <div>
           <h2>Visit us</h2>
-          <address>{site.addressLine}<br />{site.cityLine}</address>
+          <GymAddress />
           <ul className="footer-hours">
             {hours.map((item) => <li key={item.day}><span>{item.day}</span><span>{item.time}</span></li>)}
           </ul>
@@ -127,7 +133,7 @@ export function Footer() {
 }
 
 type PageHeroProps = {
-  eyebrow: string;
+  eyebrow?: string;
   eyebrowClassName?: string;
   title: React.ReactNode;
   description: string;
@@ -142,7 +148,7 @@ export function PageHero({ eyebrow, eyebrowClassName, title, description, image,
     <section className={`page-hero ${className}`.trim()}>
       <div className="page-hero__media"><ResponsiveImage src={image} alt={imageAlt} sizes="100vw" preferredWidth={1920} /></div>
       <div className="container page-hero__content">
-        <p className={`eyebrow ${eyebrowClassName ?? ""}`}>{eyebrow}</p>
+        {eyebrow ? <p className={`eyebrow ${eyebrowClassName ?? ""}`}>{eyebrow}</p> : null}
         <h1>{title}</h1>
         <p className="page-hero__description">{description}</p>
         {children ? <div className="button-row">{children}</div> : null}

@@ -119,6 +119,7 @@ export function Footer() {
           <a className="footer-contact" href={site.phoneHref}><PhoneNumber /></a>
           <a className="footer-contact" href={`mailto:${site.email}`}><EmailAddress /></a>
           <a className="footer-direction" href="./join-now.html">Ask a question <ArrowIcon /></a>
+          <ButtonLink href={site.shopUrl} external className="footer-shop-cta">Shop gift cards &amp; more</ButtonLink>
         </div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} Titan Gym. San Antonio, Texas.</span><span>“As iron sharpens iron, so one person sharpens another.” — Proverbs 27:17</span></div>

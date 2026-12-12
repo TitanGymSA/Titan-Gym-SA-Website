@@ -86,8 +86,7 @@ export function HomePage() {
           <HomeHeadline />
           <p>Find your rhythm with a family-owned gym in Alamo Ranch</p>
           <div className="button-row">
-            <ButtonLink href="#membership">Join now</ButtonLink>
-            <ButtonLink href="#gallery" variant="outline">Explore the gym</ButtonLink>
+            <ButtonLink href={site.shopUrl} external className="home-gift-card">Membership gift cards</ButtonLink>
           </div>
         </div>
         <aside className="home-hero__contact" aria-label="Titan Gym hours and contact information">
@@ -164,8 +163,9 @@ export function HomePage() {
 export function MembershipPage() {
   return (
     <div className="membership-page">
-      <PageHero eyebrow="Membership" eyebrowClassName="membership-options-eyebrow" title={<><span className="membership-hero__spacer" aria-hidden="true" /><span className="membership-hero__options">Options</span><span className="membership-hero__side-stack"><span className="membership-hero__choose">Choose</span><span className="membership-hero__how-you"><span>How</span><span>You</span></span></span><span className="membership-hero__train">Train</span></>} description="Whether you’re building a long-term routine or visiting for a few sessions, there’s an option for you." image="./images/hero.jpg" imageAlt="Training floor at Titan Gym in Alamo Ranch">
+      <PageHero eyebrow="Membership Options" title={<><span className="membership-hero__choose">Choose</span><span className="membership-hero__how-train"><span className="membership-hero__how-you"><span>How</span><span className="membership-hero__you">You</span></span><span className="membership-hero__train">Train</span></span></>} description="Whether you’re building a long-term routine or visiting for a few sessions, there’s an option for you." image="./images/hero.jpg" imageAlt="Training floor at Titan Gym in Alamo Ranch">
         <ButtonLink href="#membership-options">Compare options</ButtonLink>
+        <ButtonLink href={site.shopUrl} external variant="solid" className="membership-gift-card">Buy membership gift cards</ButtonLink>
       </PageHero>
       <section className="section section--light" id="membership-options" tabIndex={-1} aria-labelledby="membership-options-title">
         <div className="container">

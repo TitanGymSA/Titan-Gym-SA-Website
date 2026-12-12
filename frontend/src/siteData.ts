@@ -16,6 +16,7 @@ export const site = {
   phoneHref: "tel:+12102672206",
   email: "info@titangymsa.com",
   signupUrl: "https://titan-gym.gymdesk.com/signup/v/lBZ8q",
+  shopUrl: "https://titan-gym.gymdesk.com/shop",
   mapsUrl: "https://maps.app.goo.gl/PkzJchsbTsUVUgJ86",
   shareImage: {
     src: "images/hero.jpg",

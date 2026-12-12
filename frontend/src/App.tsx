@@ -14,11 +14,12 @@ export const routes: Record<string, { title: string; description: string; compon
 
 export function App({ pathname }: { pathname: string }) {
   const Page = routes[pathname]?.component;
+  const largerTypePage = ["/membership", "/texas-sports-academy", "/join-now"].includes(pathname);
 
   return (
     <>
       <Header pathname={pathname} />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" className={pathname === "/" ? "home-page" : largerTypePage ? "larger-type-page" : undefined} tabIndex={-1}>
         {Page ? <Page /> : <section className="not-found container"><p className="eyebrow">404</p><h1>We couldn't find that page.</h1><p>Head back to Titan Gym and keep moving.</p><a className="button-link button-link--solid" href="./index.html">Back to home <ArrowIcon direction="left" /></a></section>}
       </main>
       <Footer />

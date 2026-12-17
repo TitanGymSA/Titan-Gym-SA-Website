@@ -555,6 +555,7 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 900px) {
   .home-hero { display: block; }
+  .home-hero__content h1 { width: 100%; max-width: none; }
   .home-hero__contact { position: relative; inset: auto; transform: none; width: min(480px, calc(100% - 48px)); max-width: 480px; margin: 0 24px 32px auto; }
 }
 

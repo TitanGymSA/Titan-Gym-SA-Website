@@ -193,6 +193,12 @@ test("build prunes stale assets and preserves deployment paths for sitemap and n
       env: { ...process.env, SITE_URL: "https://example.test/group/titan-gym", GOOGLE_MAPS_API_KEY: "test-google-browser-key", GOOGLE_MAPS_PLACE_ID: "ChIJtest" },
     });
     const configuredHome = await readFile(resolve(output, "index.html"), "utf8");
+    const configuredHead = configuredHome.match(/<head>([\s\S]*?)<\/head>/)[1];
+    assert.match(configuredHead, /fbq\('init', '1071253195192539'\)/);
+    assert.equal([...configuredHead.matchAll(/fbq\('track', 'PageView'\)/g)].length, 1);
+    const pixelFallback = /<noscript><img[^>]*src="https:\/\/www\.facebook\.com\/tr\?id=1071253195192539&amp;ev=PageView&amp;noscript=1"[^>]*\/><\/noscript>/;
+    assert.match(configuredHome, pixelFallback);
+    assert.doesNotMatch(configuredHome.replace(pixelFallback, ""), /www\.facebook\.com\/tr/);
     const business = JSON.parse(configuredHome.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(business.url, "https://example.test/group/titan-gym/index.html");
     assert.equal(business["@id"], "https://example.test/group/titan-gym/#gym");
@@ -255,6 +261,7 @@ test("build prunes stale assets and preserves deployment paths for sitemap and n
     });
     await assert.rejects(stat(resolve(output, "sitemap.xml")), { code: "ENOENT" });
     assert.doesNotMatch(await readFile(resolve(output, "robots.txt"), "utf8"), /Sitemap:/);
+    assert.doesNotMatch(await readFile(resolve(output, "index.html"), "utf8"), /fbevents\.js|www\.facebook\.com\/tr/);
   } finally {
     // Preserve the caller's local or CI deployment metadata after verification.
     await execute(process.execPath, ["scripts/build-static.mjs"], { cwd: frontend });

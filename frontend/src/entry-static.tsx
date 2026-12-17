@@ -8,6 +8,20 @@ import { imageVariant } from "./ResponsiveImage";
 export const pagePaths = [...Object.keys(routes), "/404"];
 export const pageFilename = (pathname: string) => pathname === "/" ? "index.html" : `${pathname.slice(1)}.html`;
 
+const metaPixelId = "1071253195192539";
+const metaPixelScript = `
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${metaPixelId}');
+fbq('track', 'PageView');
+`;
+
 export function renderPage(pathname: string, siteUrl?: string) {
   const route = routes[pathname];
   const publicSiteUrl = siteUrl ?? site.url;
@@ -47,8 +61,20 @@ export function renderPage(pathname: string, siteUrl?: string) {
         <link rel="icon" type="image/webp" href={imageVariant("./images/logo-mark.png", 64).src} />
         <link rel="stylesheet" href="./styles.css" />
         <title>{route?.title ?? "Page not found | Titan Gym"}</title>
+        {siteUrl ? <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} /> : null}
       </head>
       <body>
+        {siteUrl ? (
+          <noscript>
+            <img
+              src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+              height={1}
+              width={1}
+              alt=""
+              hidden
+            />
+          </noscript>
+        ) : null}
         <App pathname={pathname} />
         {pathname === "/" ? <script src="./headline.js" defer /> : null}
         {pathname === "/texas-sports-academy" ? <script src="./academy-headline.js" defer /> : null}
